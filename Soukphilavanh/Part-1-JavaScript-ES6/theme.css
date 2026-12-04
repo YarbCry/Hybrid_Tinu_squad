@@ -1,0 +1,58 @@
+/* Soukphilavanh: Pop Block. Flat colour, thick outlines, hard shadows; controls press into their shadow. */
+:root {
+  --bg: #dff3e6;
+  --surface: #ffffff;
+  --ink: #1b1b1f;
+  --soft: #34343b;
+  --accent: #6c3bff;
+  --soft-accent: #e9e1ff;
+  --sun: #ffe27a;
+  --hit: #6c3bff;
+  --flash: #ffb3d1;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.6 "Bricolage Grotesque", system-ui, sans-serif; transition: background-color 0.2s;
+}
+.page { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.25rem 8rem; display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+h1 {
+  grid-column: 1 / -1; justify-self: start; margin: 0 0 0.5rem; transform: rotate(-1.5deg);
+  font: 800 clamp(1.8rem, 5vw, 2.75rem)/1.1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.03em;
+  background: var(--sun); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 0.2em 0.5em;
+  transition: color 0.2s;
+}
+h2 { font: 800 1.3rem/1.3 "Bricolage Grotesque", system-ui, sans-serif; margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+.panel { background: var(--surface); border: 3px solid var(--ink); box-shadow: 7px 7px 0 var(--ink); padding: 1.25rem; }
+.panel:nth-of-type(even) { background: var(--soft-accent); }
+p { color: var(--soft); margin: 0 0 1rem; }
+code { font: 0.9em "Space Mono", ui-monospace, monospace; background: var(--sun); border: 2px solid var(--ink); padding: 0 0.3em; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+button, .button {
+  font: 800 0.95rem "Bricolage Grotesque", system-ui, sans-serif; color: var(--ink); text-decoration: none; cursor: pointer;
+  background: var(--sun); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 0.5rem 1rem;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.button, button[type="submit"] { background: var(--accent); color: #fff; }
+button:active, .button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
+input:not([type]), input[type="text"] {
+  font: 700 1rem "Space Mono", ui-monospace, monospace; border: 3px solid var(--ink); padding: 0.45rem 0.7rem;
+  margin-right: 0.5rem; background: #fff; color: var(--ink); width: min(100%, 14rem);
+}
+input[type="file"] { margin-bottom: 1rem; max-width: 100%; font-family: "Space Mono", monospace; }
+#box { background: var(--sun); border: 3px dashed var(--ink); padding: 2.5rem 1rem; text-align: center; font-weight: 800; user-select: none; }
+#outerBox { border: 3px solid var(--ink); background: var(--bg); padding: 1rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-weight: 700; }
+#list { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.panel:has(video) { grid-column: 1 / -1; }
+video { display: block; width: 100%; max-width: 32rem; margin-top: 0.5rem; border: 3px solid var(--ink); background: #000; }
+.readout {
+  position: fixed; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; margin: 0 auto; max-width: 62rem; z-index: 5;
+  font: 700 0.95rem "Space Mono", ui-monospace, monospace; background: var(--accent); color: #fff;
+  border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 0.75rem 1rem;
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* Lesson 5 has no panels: keep the result under the title instead of pinned to the bottom. */
+.page > h1 + .readout { position: static; grid-column: 1 / -1; max-width: none; margin: 0; }

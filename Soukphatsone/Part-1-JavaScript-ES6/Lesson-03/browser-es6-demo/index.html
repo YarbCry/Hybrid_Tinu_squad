@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lesson 3 Events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" />
+    <link rel="stylesheet" href="../../theme.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 id="title">JavaScript Event Demo</h1>
+
+      <section class="panel">
+        <h2>Click events</h2>
+        <!-- These controls demonstrate click and one-time event listeners. -->
+        <div class="actions">
+          <button id="clickButton" type="button">Click here</button>
+          <button id="removeClickListenerButton" type="button">
+            Remove click listener
+          </button>
+          <button id="onceButton" type="button">Run once</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Mouse events</h2>
+        <!-- Mouse events update the content of this focusable box. -->
+        <div id="box" tabindex="0">
+          Press, release, move, or use the mouse wheel here.
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Form events</h2>
+        <!-- The form demonstrates input, focus, blur, selection, and submit events. -->
+        <form id="userForm">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" />
+          <button type="submit">Submit</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Event propagation</h2>
+        <!-- Clicking the inner button demonstrates target and bubbling phases. -->
+        <div id="outerBox">
+          Parent container
+          <button id="innerButton" type="button">Propagation demo</button>
+          <button id="stopPropagationButton" type="button">
+            Stop propagation
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Event delegation</h2>
+        <!-- One listener on the list handles clicks from all child buttons. -->
+        <ul id="list">
+          <li><button type="button" data-id="1">Item 1</button></li>
+          <li><button type="button" data-id="2">Item 2</button></li>
+          <li><button type="button" data-id="3">Item 3</button></li>
+        </ul>
+      </section>
+
+      <!-- Choose a local file to trigger play, playing, pause, and waiting events. -->
+      <section class="panel">
+        <h2>Media Events</h2>
+        <label for="mediaFile">Choose a video or audio file</label>
+        <input id="mediaFile" type="file" accept="video/*,audio/*" />
+        <video id="mediaDemo" controls></video>
+      </section>
+
+      <p id="status" class="readout" aria-live="polite">Interact with the page.</p>
+    </main>
+
+    <!-- The event handlers are kept in a separate JavaScript module. -->
+    <script type="module" src="./events.js"></script>
+  </body>
+</html>

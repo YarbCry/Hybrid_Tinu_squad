@@ -1,0 +1,58 @@
+/* Soukphatsone: Candy Shop. Every panel gets its own colour (pink, tangerine, violet, teal); buttons and headings pick it up. */
+:root {
+  --bg: #fff0f6;
+  --ink: #3b1030;
+  --soft: #5e3253;
+  --pink: #d81b7a;
+  --pink-tint: #ffe3ef;
+  --hit: #d81b7a;
+  --flash: #ffd6e8;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1.0625rem/1.6 "Nunito", system-ui, sans-serif; transition: background-color 0.3s;
+}
+.page { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 7rem; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+h1 {
+  grid-column: 1 / -1; margin: 0 0 0.5rem; color: var(--pink);
+  font: 800 clamp(2.2rem, 7vw, 3.75rem)/1.05 "Fraunces", Georgia, serif; letter-spacing: -0.02em; transition: color 0.2s;
+}
+.panel { --c: #d81b7a; --t: #ffe3ef; background: var(--t); border-radius: 32px; padding: 1.5rem; border: 3px solid #fff; box-shadow: 0 10px 22px color-mix(in srgb, var(--c) 18%, transparent); }
+.panel:nth-of-type(4n+2) { --c: #d9480f; --t: #ffe8d6; }
+.panel:nth-of-type(4n+3) { --c: #7c3aed; --t: #eee6ff; }
+.panel:nth-of-type(4n+4) { --c: #0f766e; --t: #d5f5ef; }
+h2 { color: var(--c); font: 800 1.45rem/1.25 "Fraunces", Georgia, serif; margin: 0 0 0.6rem; }
+p { color: var(--soft); margin: 0 0 1rem; }
+code { background: #fff; color: var(--c); padding: 0.1em 0.45em; border-radius: 8px; font: 0.88em ui-monospace, Menlo, monospace; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+button, .button {
+  font: 800 0.95rem "Nunito", system-ui, sans-serif; text-decoration: none; cursor: pointer;
+  border: 0; border-radius: 999px; padding: 0.65rem 1.2rem; background: #fff; color: var(--c);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 35%, transparent);
+  transition: transform 0.1s, background-color 0.15s, color 0.15s;
+}
+.button, button[type="submit"] { background: var(--c); color: #fff; }
+button:hover, .button:hover { background: var(--c); color: #fff; }
+button:active, .button:active { transform: translateY(2px); box-shadow: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+label { display: block; font-weight: 800; font-size: 0.9rem; color: var(--c); margin-bottom: 0.4rem; }
+input:not([type]), input[type="text"] {
+  font: inherit; border: 2px solid #fff; border-radius: 16px; padding: 0.6rem 0.9rem; margin-right: 0.4rem;
+  background: #fff; color: var(--ink); width: min(100%, 14rem);
+}
+input[type="file"] { margin-bottom: 1rem; max-width: 100%; }
+#box { background: #fff; border-radius: 22px; padding: 2.5rem 1rem; text-align: center; color: var(--c); font-weight: 800; user-select: none; }
+#outerBox { background: #fff; border-radius: 22px; padding: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; font-weight: 700; }
+#outerBox button { background: var(--t); }
+#list { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.panel:has(video) { grid-column: 1 / -1; }
+video { display: block; width: 100%; max-width: 32rem; margin-top: 0.5rem; border-radius: 22px; background: #000; }
+.readout {
+  position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%); z-index: 5; margin: 0;
+  width: max-content; max-width: calc(100% - 2.5rem); background: var(--pink); color: #fff; font-weight: 800;
+  padding: 0.8rem 1.5rem; border-radius: 999px; box-shadow: 0 12px 26px #d81b7a55;
+}
+.page > h1 + .readout { position: static; transform: none; grid-column: 1 / -1; width: auto; max-width: none; border-radius: 28px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
