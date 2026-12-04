@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lesson 2 Browser Demo</title>
+    
+    
+    
+    <link rel="stylesheet" href="../../theme.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 id="title">Lesson 2 Browser Demo</h1>
+
+      <section class="panel" id="background-demo">
+        <h2>Modern Link Action</h2>
+        <p>
+          This example uses an event listener instead of the legacy
+          <code>javascript:void(...)</code> hyperlink pattern.
+        </p>
+        <div class="actions">
+          <a id="actionLink" class="button" href="#background-demo">Change background</a>
+          <button id="resetBackgroundButton" type="button">
+            Reset background
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Dialog Boxes</h2>
+        <!-- Each button demonstrates one built-in browser dialog. -->
+        <div class="actions">
+          <button id="alertButton" type="button">Show alert</button>
+          <button id="confirmButton" type="button">Show confirmation</button>
+          <button id="promptButton" type="button">Ask for a name</button>
+          <button id="ageButton" type="button">Ask for an age</button>
+        </div>
+      </section>
+
+      <p id="result" class="readout" aria-live="polite">Choose an action.</p>
+    </main>
+
+    <!-- type="module" enables modern JavaScript module behavior. -->
+    <script type="module" src="./dialogs.js"></script>
+  </body>
+</html>
